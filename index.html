@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganesh Fine Dine | Order Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Offer Banner -->
+  <div class="offer-banner">
+    <marquee>🎉 Use code GANESH50 for ₹50 off | Free delivery on orders above ₹299 🎉</marquee>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-utensils"></i> Ganesh Fine Dine
+    </div>
+    <div class="nav-right">
+      <div class="veg-toggle">
+        <label class="switch">
+          <input type="checkbox" id="vegOnly" onchange="toggleVegFilter()">
+          <span class="slider"></span>
+        </label>
+        <span>Veg Only</span>
+      </div>
+      <input type="text" id="searchBox" placeholder="Search food..." onkeyup="searchFood()">
+      <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCount">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <div class="hero">
+    <h1>Delicious Food, Delivered Fast</h1>
+    <p>Order from Cuttack's #1 Restaurant | 30-40 mins delivery</p>
+  </div>
+
+  <!-- Categories -->
+  <div class="categories" id="categoryBtns">
+    <button class="active" onclick="filterCategory('all')">All</button>
+    <button onclick="filterCategory('pizza')">Pizza</button>
+    <button onclick="filterCategory('burger')">Burger</button>
+    <button onclick="filterCategory('indian')">Indian</button>
+    <button onclick="filterCategory('drinks')">Drinks</button>
+    <button onclick="showWishlist()"><i class="fas fa-heart"></i> Wishlist</button>
+  </div>
+
+  <!-- Menu Grid -->
+  <div class="menu-grid" id="menuGrid"></div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <i class="fas fa-times" onclick="toggleCart()"></i>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <input type="text" id="couponCode" placeholder="Enter coupon: GANESH50">
+        <button onclick="applyCoupon()">Apply</button>
+      </div>
+      <p id="discountMsg"></p>
+      <div class="total">
+        <span>Subtotal:</span>
+        <span>₹<span id="subTotal">0</span></span>
+      </div>
+      <div class="total">
+        <span>Delivery:</span>
+        <span>₹40</span>
+      </div>
+      <div class="total final">
+        <span>Total:</span>
+        <span>₹<span id="cartTotal">0</span></span>
+      </div>
+      <button class="checkout-btn" onclick="showCheckout()">
+        <i class="fas fa-bolt"></i> Checkout
+      </button>
+      <button class="history-btn" onclick="showHistory()">
+        <i class="fas fa-history"></i> Order History
+      </button>
+    </div>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div class="modal" id="itemModal">
+    <div class="modal-content item-detail">
+      <span class="close" onclick="closeItemModal()">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalName"></h2>
+      <div class="rating" id="modalRating"></div>
+      <p id="modalDesc"></p>
+      <div class="modal-footer">
+        <span class="price" id="modalPrice"></span>
+        <button onclick="addToCartFromModal()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCheckout()">&times;</span>
+      <h2>Checkout Details</h2>
+      <input type="text" id="custName" placeholder="Your Name" required>
+      <input type="text" id="custPhone" placeholder="Phone Number" required>
+      <textarea id="custAddress" placeholder="Delivery Address" rows="3" required></textarea>
+      <select id="deliverySlot" required>
+        <option value="">Select Delivery Time</option>
+        <option value="30-40 mins">ASAP (30-40 mins)</option>
+        <option value="12:00 PM - 1:00 PM">12:00 PM - 1:00 PM</option>
+        <option value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</option>
+        <option value="7:00 PM - 8:00 PM">7:00 PM - 8:00 PM</option>
+        <option value="8:00 PM - 9:00 PM">8:00 PM - 9:00 PM</option>
+      </select>
+      <h3>Order Total: ₹<span id="finalAmount">0</span></h3>
+      <button onclick="confirmOrder()">Confirm Order</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
